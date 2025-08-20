@@ -1,0 +1,44 @@
+*{
+    background-color: white;
+  }
+  .form{
+    text-align: center;
+  }
+  .con{
+    background-color: green;
+    color:white;
+    border-radius: 5px;
+    width:425px;
+    padding:10px;
+    border:none;
+  }
+  .form p{
+    font-size: 2rem;
+  }
+  input{
+    border-radius: 5px;
+    width:400px;
+    padding:10px;
+    border: 1px solid #c5c5c5;
+  }
+  .log{
+    border-radius: 5px;
+    width:420px;
+    padding:10px;
+    border: 1px solid #c5c5c5;
+    color:silver;
+  }
+  h4{
+    color:green;
+  }
+  h5{
+    color:green;
+  }
+  .left{
+    display: flex;
+    justify-content: right;
+    padding-right:70px;
+    padding-bottom: 5px;
+  }
+  
+  

@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hulumarket</title>
+    <style>
+
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+            background-color: #f9fafb; 
+            color: #1f2937; 
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1280px; 
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1rem;
+            padding-right: 1rem;
+            
+        }
+        @media (min-width: 768px) { 
+            .container {
+                padding-left: 1.5rem; 
+                padding-right: 1.5rem; 
+            }
+        }
+
+        
+        header {
+            background-color: #28a745; 
+            color: white;
+            position: relative;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            
+            padding: 0.75rem 1rem;
+        }
+        
+        .header-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.875rem; 
+            margin-bottom: 1rem;
+        }
+        
+        .header-main-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem; 
+        }
+
+        .header-top-left, .header-top-right {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .header-top-right a {
+            padding: 0 0.5rem;
+        }
+        .header-top-right .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+        .header-top-right .dropdown-button {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.875rem;
+        }
+        
+        .flag-icon {
+            width: 16px;
+            height: 12px;
+            margin-right: 0.25rem;
+        }
+        .header-top-right .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: white;
+            min-width: 120px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+
+            z-index: 1002;
+            right: 0;
+            border-radius: 0.375rem;
+            color: #374151; 
+        }
+        .header-top-right .dropdown-content a {
+            color: black;
+            padding: 8px 16px;
+            text-decoration: none;
+            display: block;
+        }
+        .header-top-right .dropdown-content a:hover {
+            background-color: #f3f4f6;
+        }
+        .header-top-right .dropdown:hover .dropdown-content {
+            display: block;
+        }
+        .sell-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .sell-link-icon {
+            width: 16px;
+            height: 16px;
+        }
+
+        
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem; 
+            color: white;
+        }
+        .header-logo .logo-icon {
+            
+            width: 130px; 
+            height: 130px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .header-logo .logo-icon img {
+           
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+
+       
+        .search-container {
+            position: relative;
+           
+            flex: 1.5;
+            display: flex;
+            background-color: white;
+            border-radius: 0.375rem;
+            overflow: visible;
+
+            height: 2.5rem; 
+            
+            margin-left: 2rem;
+            
+            min-width: 400px;
+        }
+        .category-dropdown {
+            background-color: #f8f9fa;
+            border: none;
+           
+            padding: 0.5rem 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem; 
+            font-size: 0.875rem;
+            color: #495057;
+            cursor: pointer;
+            border-right: 1px solid #dee2e6;
+            position: relative;
+        }
+        .category-dropdown .category-icon {
+            
+            width: 30px; 
+            height: 30px; 
+        }
+        
+        .category-dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background-color: white;
+            min-width: 200px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1002;
+            border-radius: 0.375rem;
+            color: #374151;
+           
+        }
+        
+        .category-dropdown:hover .category-dropdown-content {
+            display: block;
+        }
+        .category-dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 8px 16px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            text-decoration: none;
+            color: black;
+        }
+        .category-dropdown-item:hover {
+            background-color: #f3f4f6;
+        }
+        .category-dropdown-item img {
+            width: 30px; 
+            height: 30px; 
+            object-fit: contain;
+        }
+        .category-dropdown-item span {
+            font-size: 0.875rem;
+            color: #374151;
+        }
+        .search-bar {
+            position: relative;
+            flex: 1;
+            border-radius: 0.75rem; 
+            
+        }
+        .search-bar input {
+            width: 100%;
+            
+            padding: 0.6rem 0.02rem 0.75rem 0.5rem; 
+            border: none;
+            outline: none;
+            background-color: white;
+            color: #1f2937;
+            font-size: 1rem;
+        }
+        .search-bar .search-icon {
+            position: absolute;
+            right: 0.75rem; 
+            top: 50%;
+            transform: translateY(-50%);
+            
+            width: 1.25rem;
+            height: 1rem; 
+            color: #9ca3af; 
+        }
+        .sell-button {
+            background-color: #facc15; 
+            color: #1f2937; 
+            font-weight: 600; 
+            padding: 0.5rem 1.5rem; 
+            font-size: 0.875rem; 
+            border-radius: 0.375rem; 
+            border: none;
+            cursor: pointer;
+            white-space: nowrap;
+            position: relative;
+            z-index: 1001;
+            
+            margin-left: 2rem; 
+            height: 2.5rem;
+        }
+        .sell-button:hover {
+            background-color: #eab308;
+        }
+        .avatar {
+            
+            width: 32px; 
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid #eab308;
+            overflow: visible;
+            position: relative;
+            margin-left: 0.5rem; 
+            cursor: pointer; 
+            outline: none; 
+        }
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        
+        .avatar-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: white;
+            min-width: 200px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            border-radius: 0.375rem;
+            z-index: 1003;
+            margin-top: 0.5rem;
+            border: 1px solid #e5e7eb;
+        }
+        
+       
+        .avatar:focus .avatar-dropdown,
+        .avatar:active .avatar-dropdown,
+        .avatar:focus-within .avatar-dropdown {
+            display: block;
+        }
+        
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            color: #374151;
+            text-decoration: none;
+            transition: background-color 0.2s;
+        }
+        
+        .dropdown-item:hover {
+            background-color: #f9fafb;
+        }
+        
+        .dropdown-icon {
+            color: #6b7280;
+            flex-shrink: 0;
+        }
+        .avatar::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            right: 0.001px;
+            width: 8px; 
+            height: 8px; 
+            background-color: #22c55e; 
+            border: 2px solid white;
+            border-radius: 50%;
+            
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+           
+            animation: pulse 2s infinite;
+        }
+        
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.8;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+       
+        main {
+            padding-top: 2rem; 
+            padding-bottom: 2rem; 
+            position: relative;
+            z-index: 1;
+        }
+
+        
+        .categories-section {
+            margin-bottom: 4rem; 
+            
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            background-color: white;
+            
+            margin-left: calc(-1 * (1rem + 1.5rem));
+            margin-right: calc(-1 * (1rem + 1.5rem));
+            margin-top: -2rem; 
+            padding: 2rem 1rem 2rem 1rem; 
+        }
+        .categories-section h2 {
+            font-size: 1.6rem; 
+            font-weight: bold;
+            margin-bottom: 1.5rem; 
+
+            text-align: center;
+        }
+        
+       
+        @media (min-width: 768px) { 
+            .categories-section {
+                margin-left: calc(-1 * (1.5rem + 1.5rem));
+                margin-right: calc(-1 * (1.5rem + 1.5rem));
+            }
+        }
+        .categories-grid {
+            display: grid;
+            
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.75rem;
+            max-width: 700px; 
+            width: 100%;
+        }
+
+        .category-item {
+            font-size: 20rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            
+            padding: 0.75rem;
+            background-color: white;
+            border-radius: 0.5rem; 
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            transition: box-shadow 0.2s ease-in-out;
+        }
+
+       
+        .category-item:nth-child(1) { background-color: #f5f1e8; } 
+        .category-item:nth-child(2) { background-color: #fce7f3; } 
+        .category-item:nth-child(3) { background-color: #e0e7ff; } 
+        .category-item:nth-child(4) { background-color: #dbeafe; } 
+        .category-item:nth-child(5) { background-color: #fef3c7; } 
+        .category-item:nth-child(6) { background-color: #f5f1e8; } 
+        .category-item:nth-child(7) { background-color: #dbeafe; } 
+        .category-item:nth-child(8) { background-color: #fef3c7; } 
+        .category-item:nth-child(9) { background-color: #f3f4f6; } 
+        .category-item:nth-child(10) { background-color: #fce7f3; }
+
+        .category-item:hover {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); 
+        }
+        .category-item img {
+            margin-bottom: 0.5rem; 
+            width: 75px;
+            height: 75px;
+            object-fit: contain; 
+        }
+        .category-item span {
+            
+            font-size: 1rem;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        
+        .trending-ads-section h2 {
+            font-size: 1.5rem; 
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem; 
+        }
+        @media (min-width: 640px) { 
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (min-width: 768px) {
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        @media (min-width: 1024px) {
+            .products-grid {
+                grid-template-columns: repeat(5, 1fr);
+            }
+        }
+        
+        .product-card {
+            background-color: white;
+            
+            border-radius: 0.75rem; 
+            overflow: hidden;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); 
+            transition: box-shadow 0.2s ease-in-out;
+            
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            
+            border: 1px solid #ebaf2ee5; 
+        }
+        .product-card:hover {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); 
+        }
+        .product-image-container {
+            position: relative;
+            width: 100%;
+            height: 12rem; 
+            background-color: #f3f4f6; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+           
+            flex-shrink: 0;
+        }
+        .product-image-container img {
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+        }
+        .product-info {
+            padding: 1rem; 
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background-color: #fafafa; 
+            border-radius: 0 0 0.75rem 0.75rem;
+        }
+        .product-name {
+            font-weight: 600; 
+            font-size: 1rem; 
+            margin-bottom: 0.25rem; 
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+           
+            height: 3rem;
+            line-height: 1.5;
+        }
+        .product-price {
+            font-size: 1.125rem; 
+            font-weight: bold;
+            color: green; 
+            margin-bottom: 0.5rem;
+        }
+        .product-location {
+            display: flex;
+            align-items: center;
+            font-size: 0.75rem; 
+            color: #4b5563; 
+            margin-bottom: 0.25rem; 
+        }
+        .product-location .icon {
+            width: 0.75rem;
+            height: 0.75rem; 
+            margin-right: 0.25rem; 
+        }
+        .product-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between; 
+            gap: 0.5rem;
+            font-size: 0.75rem;
+            color: #6b7280;
+            flex-wrap: wrap;
+        }
+        
+        .category-tags {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+        
+       
+        .category-tag {
+            background-color: #f3f4f6;
+            color: #374151;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.625rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            border: 1px solid #e5e7eb;
+        }
+
+        .star-icon {
+            font-size: 1rem;
+            color: #fbbf24;
+            background: none;
+            border: none;
+        }
+
+       
+        footer {
+            background-color: white; 
+            color: black;
+            padding: 2rem 1rem;
+            margin-top: 3rem; 
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem; 
+        }
+        @media (min-width: 768px) { 
+            .footer-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        .footer-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem; 
+        }
+        .footer-logo img {
+            width: 150px;
+            height: 80px;
+        }
+        .footer-logo span {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        .footer-section p {
+            font-size: 0.875rem;
+            
+        }
+        .footer-links h4 {
+            font-weight: 600; 
+            font-size: 1.125rem; 
+            margin-bottom: 0.5rem;
+        }
+        .footer-links a {
+            font-size: 0.875rem; 
+            margin-bottom: 0.25rem; 
+            display: block;
+        }
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        .footer-bottom {
+            margin-top: 2rem;
+            padding-top: 2rem; 
+            border-top: 1px solid rgba(255, 255, 255, 0.2); 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 100px; 
+        }
+        @media (min-width: 640px) { 
+            .footer-bottom {
+                flex-direction: row;
+            }
+        }
+        .footer-bottom p {
+            font-size: 0.75rem; 
+            color: black;
+            margin-bottom: 0; 
+            padding-bottom: 0; 
+            margin-top: auto;
+        }
+        @media (min-width: 640px) { 
+            .footer-bottom p {
+                margin-bottom: 0;
+            }
+        }
+        .app-badges {
+            width: 400px;
+            height: 130px;
+            background-color: #e8f5e8; 
+            border-radius: 0.75rem; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); 
+        }
+        .app-badges .download-text {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #6b7280;
+            text-align: center;
+            margin-bottom: 0;
+            
+        }
+        .app-badges .badges-container {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            justify-content: center;
+        }
+        .app-badges img {
+            height: 40px;
+            width: auto;
+            border-radius: 0.375rem; 
+            transition: transform 0.2s ease; 
+        }
+        
+        .app-badges img:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+   
+    <header>
+        <div class="container header-content">
+
+            <div class="header-top-row">
+                <div class="header-top-left">
+                    
+                    <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                        <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    <span>All Ethiopia</span>
+                </div>
+                <div class="header-top-right">
+                    <a href="#" class="sell-link">
+                        <svg class="sell-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none">
+
+                            <path d="M8 5l7 7-7 7" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            
+                            <rect x="16" y="6" width="6" height="12" stroke="white" stroke-width="2" fill="none"/>
+                        </svg>
+                        Sell
+                    </a>
+                    <div class="dropdown">
+                        
+                        <button class="dropdown-button">
+                            <img src="imags/eng.jpg" alt="UK Flag" class="flag-icon">
+                            
+                            English <span class="icon">▼</span>
+                        </button>
+                        <div class="dropdown-content">
+                            <a href="#" style="display: flex; align-items: center; gap: 8px;">
+                                <img src="imags/eng.jpg" alt="UK Flag" class="flag-icon">
+                                English
+                            </a>
+                            <a href="#" style="display: flex; align-items: center; gap: 8px;">
+                                <img src="imags/etho.jpg" alt="Ethiopian Flag" class="flag-icon">
+                                Amharic
+                            </a>
+                            <a href="#" style="display: flex; align-items: center; gap: 8px;">
+                                <img src="imags/etho.jpg" alt="Ethiopian Flag" class="flag-icon">
+                                Afaan Oromoo
+                            </a>
+                            <a href="#" style="display: flex; align-items: center; gap: 8px;">
+                                <img src="imags/etho.jpg" alt="Ethiopian Flag" class="flag-icon">
+                                Tigry
+                            </a>
+                            <a href="#" style="display: flex; align-items: center; gap: 8px;">
+                                <img src="imags/etho.jpg" alt="Ethiopian Flag" class="flag-icon">
+                                Somail
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+
+            <div class="header-main-row">
+                
+                <a href="#" class="header-logo">
+                    <div class="logo-icon">
+                        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/hulugram_logo_white_text-sKza8n5l1oQJBLXp5xmpxoDNRJPYPy.png" alt="Hulugram Logo">
+                    </div>
+                </a>
+                
+                <div class="search-container">
+                    <div class="category-dropdown">
+                        <img src="imags/General.png" alt="General" class="category-icon">
+                        General <span>▼</span>
+                        <div class="category-dropdown-content">
+                            <a href="#" class="category-dropdown-item">
+                                <img src="imags/General.png" alt="General">
+                                <span>General</span>
+                            </a>
+                            <a href="#" class="category-dropdown-item">
+                                <img src="imags/car.png" alt="Car">
+                                <span>Car</span>
+                            </a>
+                            <a href="#" class="category-dropdown-item">
+                                <img src="imags/House.png" alt="House">
+                                <span>House</span>
+                            </a>
+                            <a href="#" class="category-dropdown-item">
+                                <img src="imags/Electronis.png" alt="Electronics">
+                                <span>Electronics</span>
+                            </a>
+                            <a href="#" class="category-dropdown-item">
+                                <img src="imags/Fashion.png" alt="Fashion">
+                                <span>Fashion</span>
+                            </a>
+                            <a href="#" class="category-dropdown-item">
+                                <img src="imags/Furniture.png" alt="Furniture">
+                                <span>Furniture</span>
+                            </a>
+                            <a href="#" class="category-dropdown-item">
+                                <img src="imags/Health.png" alt="Health">
+                                <span>Health and Beauty</span>
+                            </a>
+                            <a href="#" class="category-dropdown-item">
+                                <img src="imags/Spare.png" alt="Spare">
+                                <span>Spare part and Tools</span>
+                            </a>
+                            <a href="#" class="category-dropdown-item">
+                                <img src="imags/Art.png" alt="Art">
+                                <span>Art And Craft</span>
+                            </a>
+                            <a href="#" class="category-dropdown-item">
+                                <img src="imags/Food.png" alt="Food">
+                                <span>Food And Drink</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="search-bar">
+                        <input type="text" placeholder="I am looking for...">
+                        
+                        <span class="search-icon">
+                            <svg fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"></path>
+                            </svg>
+                        </span>
+                    </div>
+                </div>
+                <button class="sell-button">Sell</button>
+                <div class="avatar" tabindex="0">
+                    <img src="imags/user.png" alt="User Avatar">
+                    <div class="avatar-dropdown">
+                        <a href="#" class="dropdown-item">
+                            <svg class="dropdown-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                            Profile
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <svg class="dropdown-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14,2 14,8 20,8"/>
+                                <line x1="16" y1="13" x2="8" y2="13"/>
+                                <line x1="16" y1="17" x2="8" y2="17"/>
+                                <polyline points="10,9 9,9 8,9"/>
+                            </svg>
+                            My Listings
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <svg class="dropdown-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                                <line x1="3" y1="6" x2="21" y2="6"/>
+                                <path d="M16 10a4 4 0 0 1-8 0"/>
+                            </svg>
+                            My orders
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <svg class="dropdown-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                            </svg>
+                            Tasks
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <svg class="dropdown-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"/>
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                            Sell
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <svg class="dropdown-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="3"/>
+                                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                            </svg>
+                            Settings
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <svg class="dropdown-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                                <polyline points="16,17 21,12 16,7"/>
+                                <line x1="21" y1="12" x2="9" y2="12"/>
+                            </svg>
+                            Sign Out
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <section class="categories-section">
+            <h2>Explore Popular Categories</h2>
+            <div class="categories-grid">
+                <a href="#" class="category-item">
+                    <img src="imags/General.png" alt="General">
+                    <span>General</span>
+                </a>
+                <a href="#" class="category-item">
+                    <img src="imags/car.png" alt="car">
+                    <span>car</span>
+                </a>
+                <a href="#" class="category-item">
+                    <img src="imags/House.png" alt="House">
+                    <span>House</span>
+                </a>
+                <a href="#" class="category-item">
+                    <img src="imags/Electronis.png" alt="Electronics">
+                    <span>Electronics</span>
+                </a>
+                <a href="#" class="category-item">
+                    <img src="imags/Fashion.png" alt="Fashion">
+                    <span>Fashion</span>
+                </a>
+                <a href="#" class="category-item">
+                    <img src="imags/Furniture.png" alt="Furniture">
+                    <span>Furniture</span>
+                </a>
+                <a href="#" class="category-item">
+                    <img src="imags/Health.png" alt="Health and...">
+                    <span>Health and...</span>
+                </a>
+                <a href="#" class="category-item">
+                    <img src="imags/Spare.png" alt="Spare part...">
+                    <span>Spare part...</span>
+                </a>
+                <a href="#" class="category-item">
+                    <img src="imags/Art.png" alt="Art And Craft">
+                    <span>Art And Craft</span>
+                </a>
+                <a href="#" class="category-item">
+                    <img src="imags/Food.png" alt="Food And D...">
+                    <span>Food And D...</span>
+                </a>
+            </div>
+        </section>
+
+        
+        <section class="trending-ads-section">
+            <h2>Trending ads</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="imags/Eii.png" alt="Eii">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Eii3</h3>
+                        <p class="product-price">Br 2,999</p>
+                        <div class="product-location">
+                            <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                            <span>Addis Ababa</span>
+                        </div>
+                        <div class="product-meta">
+                           
+                            <div class="category-tags">
+                                <span class="category-tag">MAXMECH</span>
+                                <span class="category-tag">ACCESSORIES</span>
+                                <span class="category-tag">NEW</span>
+                            </div>
+                            <span class="star-icon">⭐</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="imags/scanfolding.png" alt="Scanfolding">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Scanfolding</h3>
+                        <p class="product-price">Br 70,000</p>
+                        <div class="product-location">
+                            <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                            <span>Addis Ababa</span>
+                        </div>
+                        <div class="product-meta">
+                            
+                            <div class="category-tags">
+                                <span class="category-tag">PHOTO</span>
+                                <span class="category-tag">VIDEO</span>
+                                <span class="category-tag">CAMERAS</span>
+                            </div>
+                            <span class="star-icon">⭐</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="imags/45Wpd.png" alt="45W PD Fast Charger">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">45W PD Fast Charger</h3>
+                        <p class="product-price">Br 120,000</p>
+                        <div class="product-location">
+                            <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                            <span>Addis Ababa</span>
+                        </div>
+                        <div class="product-meta">
+                            <div class="category-tags">
+                                <span class="category-tag">SECURITY</span>
+                                <span class="category-tag">SURVEILLANCE</span>
+                            </div>
+                            <span class="star-icon">⭐</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="imags/BEBE.png" alt="BEBE 128gb black">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">BEBE 128gb black</h3>
+                        <p class="product-price">Br 8,000</p>
+                        <div class="product-location">
+                            <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                            <span>Addis Ababa, Ethiopia</span>
+                        </div>
+                        <div class="product-meta">
+                            <div class="category-tags">
+                                <span class="category-tag">ACCESSORIES</span>
+                                <span class="category-tag">GADGETS</span>
+                            </div>
+                            <span class="star-icon">⭐</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="imags/samsunge.png" alt="SAMSUNG NOTE 10 5g">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">SAMSUNG NOTE 10 5g</h3>
+                        <p class="product-price">Br 33,000</p>
+                        <div class="product-location">
+                            <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                            <span>Addis Ababa, Ethiopia</span>
+                        </div>
+                        <div class="product-meta">
+                            <div class="category-tags">
+                                <span class="category-tag">PHONES</span>
+                                <span class="category-tag">MOBILE</span>
+                                <span class="category-tag">NEW</span>
+                            </div>
+                            <span class="star-icon">⭐</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="imags/MEMO.png" alt="MEMO 2 In 1 Magnetic/Back clip">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">MEMO 2 In 1 Magnetic/Back clip ...</h3>
+                        <p class="product-price">Br 3,500</p>
+                        <div class="product-location">
+                            <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                            <span>Addis Ababa</span>
+                        </div>
+                        <div class="product-meta">
+                            <div class="category-tags">
+                                <span class="category-tag">OTHER</span>
+                                <span class="category-tag">ACCESSORIES</span>
+                                <span class="category-tag">NEW</span>
+                            </div>
+                            <span class="star-icon">⭐</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="imags/Wire.png" alt="Wireless presenter">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Wireless presenter</h3>
+                        <p class="product-price">Br 1,800</p>
+                        <div class="product-location">
+                            <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                            <span>Addis Ababa</span>
+                        </div>
+                        <div class="product-meta">
+                            <div class="category-tags">
+                                <span class="category-tag">PHOTO</span>
+                                <span class="category-tag">VIDEO</span>
+                                <span class="category-tag">NEW</span>
+                            </div>
+                            <span class="star-icon">⭐</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="imags/Furner.png" alt="Ethiopia Funeral Service">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Ethiopia Funeral Service</h3>
+                        <p class="product-price">Br 4,000</p>
+                        <div class="product-location">
+                            <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                            <span>Addis Ababa</span>
+                        </div>
+                        <div class="product-meta">
+                            <div class="category-tags">
+                                <span class="category-tag">SERVICES</span>
+                                <span class="category-tag">FUNERAL</span>
+                                <span class="category-tag">NEW</span>
+                            </div>
+                            <span class="star-icon">⭐</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="imags/Door.png" alt="Premium Crown Door">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Premium Crown Door</h3>
+                        <p class="product-price">Br 33,000</p>
+                        <div class="product-location">
+                            <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                            <span>Addis Ababa, Ethioipia</span>
+                        </div>
+                        <div class="product-meta">
+                            <div class="category-tags">
+                                <span class="category-tag">SECURITY</span>
+                                <span class="category-tag">DOORS</span>
+                                <span class="category-tag">NEW</span>
+                            </div>
+                            <span class="star-icon">⭐</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="imags/Hp.png" alt="hp">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">HP pc</h3>
+                        <p class="product-price">Br 20,000</p>
+                        <div class="product-location">
+                            <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                            <span>Addis Ababa, Ethiopia</span>
+                        </div>
+                        <div class="product-meta">
+                            <div class="category-tags">
+                                <span class="category-tag">COMPUTERS</span>
+                                <span class="category-tag">LAPTOPS</span>
+                                <span class="category-tag">NEW</span>
+                            </div>
+                            <span class="star-icon">⭐</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <img src="imags/footer-logo.png" alt="Hulumarket Logo">
+                </div>
+                <p>Hulumarket is a simple, fun and an easy to use marketplace.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Services</h4>
+                <a href="#">Sell on Hululmarket</a>
+                <a href="#">Sales Consultant</a>
+                <a href="#">Vendor Hub</a>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <a href="#">About us</a>
+                <a href="#">Our Services</a>
+                <a href="#">Contact Us</a>
+            </div>
+            <div class="footer-links">
+                <h4>Support</h4>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Customer Service</a>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>© 2025 Infinity Technologies. All rights reserved.</p>
+            <div class="app-badges">
+                <div class="download-text">Download Hulumarket App</div>
+                <div class="badges-container">
+                    <a href="#">
+                        <img src="imags/appstore.png" alt="Download on the App Store">
+                    </a>
+                    <a href="#">
+                        <img src="imags/google.png" alt="Get it on Google Play">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
